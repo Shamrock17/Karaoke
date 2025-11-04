@@ -227,15 +227,17 @@ const Admin = () => {
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <img 
-                src="https://customer-assets.emergentagent.com/job_shamrock-karaoke/artifacts/vrf2n6zt_Shamrock.jpg" 
-                alt="The Shamrock" 
-                className="h-16 w-16 object-contain rounded-full"
-                data-testid="shamrock-logo"
-              />
+              <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#2d3b2f] to-[#1a1f28] p-2 flex items-center justify-center">
+                <img 
+                  src="https://customer-assets.emergentagent.com/job_shamrock-karaoke/artifacts/vrf2n6zt_Shamrock.jpg" 
+                  alt="The Shamrock" 
+                  className="w-full h-full object-contain"
+                  data-testid="shamrock-logo"
+                />
+              </div>
               <div>
                 <h1 className="shamrock-title text-xl sm:text-2xl">Admin Panel</h1>
-                <p className="text-xs text-gray-400">The Shamrock</p>
+                <p className="text-xs text-amber-300">The Shamrock Karaoke</p>
               </div>
             </div>
             <div className="text-right flex items-center gap-4">
