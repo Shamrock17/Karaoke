@@ -223,10 +223,13 @@ const Admin = () => {
       <div className="bg-[#0f1419]/80 backdrop-blur-md border-b border-emerald-500/20 sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-500 to-emerald-600 flex items-center justify-center">
-                <Music className="w-5 h-5 text-white" />
-              </div>
+            <div className="flex items-center gap-4">
+              <img 
+                src="https://customer-assets.emergentagent.com/job_shamrock-karaoke/artifacts/vrf2n6zt_Shamrock.jpg" 
+                alt="The Shamrock" 
+                className="h-16 w-16 object-contain rounded-full"
+                data-testid="shamrock-logo"
+              />
               <div>
                 <h1 className="shamrock-title text-xl sm:text-2xl">Admin Panel</h1>
                 <p className="text-xs text-gray-400">The Shamrock</p>
