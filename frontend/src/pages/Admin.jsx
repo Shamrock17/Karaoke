@@ -141,7 +141,7 @@ const Admin = () => {
 
   if (!isLoggedIn) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-[#0f1419] via-[#1a1f28] to-[#0f1419] flex items-center justify-center px-4">
+      <div className="min-h-screen bg-gradient-to-br from-[#1c1917] via-[#292524] to-[#1c1917] flex items-center justify-center px-4">
         <div className="glass-effect rounded-2xl p-8 sm:p-12 max-w-md w-full slide-in" data-testid="admin-login-card">
           <div className="text-center mb-8">
             <div className="w-28 h-28 rounded-full bg-gradient-to-br from-[#2d3b2f] to-[#1a1f28] p-3 mx-auto mb-4 flex items-center justify-center">
