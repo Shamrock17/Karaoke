@@ -1,0 +1,304 @@
+import { useState, useEffect } from "react";
+import axios from "axios";
+import { Music, Trash2, Check, User, LogOut } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Card } from "@/components/ui/card";
+import { toast } from "sonner";
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
+
+const Admin = () => {
+  const [adminName, setAdminName] = useState("");
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [queue, setQueue] = useState([]);
+  const [completedSongs, setCompletedSongs] = useState([]);
+  const [activeTab, setActiveTab] = useState("pending");
+
+  useEffect(() => {
+    if (isLoggedIn) {
+      fetchQueues();
+      const interval = setInterval(fetchQueues, 3000);
+      return () => clearInterval(interval);
+    }
+  }, [isLoggedIn]);
+
+  const handleLogin = async () => {
+    if (!adminName.trim()) {
+      toast.error("Por favor ingresa tu nombre");
+      return;
+    }
+
+    try {
+      await axios.post(`${API}/admin/login`, { name: adminName });
+      setIsLoggedIn(true);
+      toast.success(`¡Bienvenido ${adminName}!`);
+    } catch (error) {
+      toast.error("Error al iniciar sesión");
+    }
+  };
+
+  const fetchQueues = async () => {
+    try {
+      const [pendingRes, completedRes] = await Promise.all([
+        axios.get(`${API}/songs`, { params: { status: "pending" } }),
+        axios.get(`${API}/songs`, { params: { status: "completed" } })
+      ]);
+      setQueue(pendingRes.data);
+      setCompletedSongs(completedRes.data);
+    } catch (error) {
+      console.error("Error fetching queues");
+    }
+  };
+
+  const handleCompleteSong = async (songId) => {
+    try {
+      await axios.patch(`${API}/songs/${songId}/complete`);
+      toast.success("Canción marcada como completada");
+      fetchQueues();
+    } catch (error) {
+      toast.error("Error al completar canción");
+    }
+  };
+
+  const handleDeleteSong = async (songId) => {
+    try {
+      await axios.delete(`${API}/songs/${songId}`);
+      toast.success("Canción eliminada");
+      fetchQueues();
+    } catch (error) {
+      toast.error("Error al eliminar canción");
+    }
+  };
+
+  const handleLogout = () => {
+    setIsLoggedIn(false);
+    setAdminName("");
+    toast.info("Sesión cerrada");
+  };
+
+  if (!isLoggedIn) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-[#0f1419] via-[#1a1f28] to-[#0f1419] flex items-center justify-center px-4">
+        <div className="glass-effect rounded-2xl p-8 sm:p-12 max-w-md w-full slide-in" data-testid="admin-login-card">
+          <div className="text-center mb-8">
+            <div className="w-20 h-20 rounded-full bg-gradient-to-br from-emerald-500 to-emerald-600 flex items-center justify-center mx-auto mb-4">
+              <Music className="w-10 h-10 text-white" />
+            </div>
+            <h1 className="shamrock-title text-4xl mb-2">Admin Panel</h1>
+            <p className="gold-text text-lg">The Shamrock Karaoke</p>
+          </div>
+
+          <div className="space-y-6">
+            <div>
+              <label className="block text-emerald-400 mb-2 font-medium">
+                Nombre del Administrador
+              </label>
+              <div className="relative">
+                <User className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+                <Input
+                  data-testid="admin-name-input"
+                  type="text"
+                  placeholder="Tu nombre"
+                  value={adminName}
+                  onChange={(e) => setAdminName(e.target.value)}
+                  onKeyPress={(e) => e.key === "Enter" && handleLogin()}
+                  className="pl-12 bg-[#1a1f28] border-emerald-500/30 text-white h-12 text-lg"
+                />
+              </div>
+            </div>
+
+            <Button
+              data-testid="admin-login-btn"
+              onClick={handleLogin}
+              className="w-full bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white py-6 text-lg font-semibold rounded-xl"
+            >
+              Iniciar Sesión
+            </Button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-[#0f1419] via-[#1a1f28] to-[#0f1419]">
+      {/* Header */}
+      <div className="bg-[#0f1419]/80 backdrop-blur-md border-b border-emerald-500/20 sticky top-0 z-50">
+        <div className="container mx-auto px-4 py-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-500 to-emerald-600 flex items-center justify-center">
+                <Music className="w-5 h-5 text-white" />
+              </div>
+              <div>
+                <h1 className="shamrock-title text-xl sm:text-2xl">Admin Panel</h1>
+                <p className="text-xs text-gray-400">The Shamrock</p>
+              </div>
+            </div>
+            <div className="text-right flex items-center gap-4">
+              <div>
+                <p className="text-emerald-400 font-semibold">{adminName}</p>
+                <p className="text-xs text-gray-400">Administrador</p>
+              </div>
+              <Button
+                data-testid="admin-logout-btn"
+                onClick={handleLogout}
+                variant="outline"
+                className="border-red-500/50 hover:bg-red-500/10 text-red-400"
+              >
+                <LogOut className="w-4 h-4" />
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="container mx-auto px-4 py-8">
+        {/* Stats */}
+        <div className="grid grid-cols-2 gap-4 mb-8">
+          <div className="glass-effect rounded-xl p-6 text-center" data-testid="pending-count">
+            <p className="text-4xl font-bold text-emerald-400 mb-2">{queue.length}</p>
+            <p className="text-gray-400">En Fila</p>
+          </div>
+          <div className="glass-gold rounded-xl p-6 text-center" data-testid="completed-count">
+            <p className="text-4xl font-bold text-yellow-400 mb-2">{completedSongs.length}</p>
+            <p className="text-gray-400">Completadas</p>
+          </div>
+        </div>
+
+        {/* Tabs */}
+        <div className="flex gap-4 mb-8">
+          <Button
+            data-testid="pending-tab-btn"
+            onClick={() => setActiveTab("pending")}
+            className={`flex-1 py-6 text-lg font-semibold rounded-xl ${
+              activeTab === "pending"
+                ? "bg-gradient-to-r from-emerald-600 to-emerald-500 text-white"
+                : "bg-[#1a1f28] text-gray-400 hover:text-emerald-400"
+            }`}
+          >
+            Pendientes ({queue.length})
+          </Button>
+          <Button
+            data-testid="completed-tab-btn"
+            onClick={() => setActiveTab("completed")}
+            className={`flex-1 py-6 text-lg font-semibold rounded-xl ${
+              activeTab === "completed"
+                ? "bg-gradient-to-r from-yellow-600 to-yellow-500 text-white"
+                : "bg-[#1a1f28] text-gray-400 hover:text-yellow-400"
+            }`}
+          >
+            Completadas ({completedSongs.length})
+          </Button>
+        </div>
+
+        {/* Pending Queue */}
+        {activeTab === "pending" && (
+          <div className="space-y-4 slide-in" data-testid="pending-list">
+            {queue.length === 0 ? (
+              <div className="glass-effect rounded-xl p-12 text-center">
+                <Music className="w-16 h-16 text-gray-500 mx-auto mb-4" />
+                <p className="text-gray-400 text-lg">No hay canciones pendientes</p>
+              </div>
+            ) : (
+              queue.map((song, index) => (
+                <Card
+                  key={song.id}
+                  className={`queue-card p-4 flex gap-4 items-center ${
+                    index === 0
+                      ? "glass-gold border-2 border-yellow-500"
+                      : "glass-effect border border-emerald-500/20"
+                  }`}
+                  data-testid={`pending-song-${index}`}
+                >
+                  <div className={`w-14 h-14 rounded-full flex items-center justify-center font-bold text-xl shrink-0 ${
+                    index === 0
+                      ? "bg-gradient-to-br from-yellow-500 to-yellow-600 text-white pulse-glow"
+                      : "bg-[#1a1f28] text-emerald-400"
+                  }`}>
+                    {index + 1}
+                  </div>
+                  <img
+                    src={song.thumbnail}
+                    alt={song.video_title}
+                    className="w-28 h-20 object-cover rounded-lg shrink-0"
+                  />
+                  <div className="flex-1 min-w-0">
+                    <h3 className="text-white font-semibold text-lg mb-1 line-clamp-2">
+                      {song.video_title}
+                    </h3>
+                    <p className="text-emerald-400 font-medium">{song.user_name}</p>
+                  </div>
+                  <div className="flex gap-2 shrink-0">
+                    <Button
+                      data-testid={`complete-song-btn-${index}`}
+                      onClick={() => handleCompleteSong(song.id)}
+                      className="bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 px-4 py-2"
+                    >
+                      <Check className="w-5 h-5" />
+                    </Button>
+                    <Button
+                      data-testid={`delete-song-btn-${index}`}
+                      onClick={() => handleDeleteSong(song.id)}
+                      variant="outline"
+                      className="border-red-500/50 hover:bg-red-500/10 text-red-400 px-4 py-2"
+                    >
+                      <Trash2 className="w-5 h-5" />
+                    </Button>
+                  </div>
+                </Card>
+              ))
+            )}
+          </div>
+        )}
+
+        {/* Completed Songs */}
+        {activeTab === "completed" && (
+          <div className="space-y-4 slide-in" data-testid="completed-list">
+            {completedSongs.length === 0 ? (
+              <div className="glass-effect rounded-xl p-12 text-center">
+                <Check className="w-16 h-16 text-gray-500 mx-auto mb-4" />
+                <p className="text-gray-400 text-lg">No hay canciones completadas</p>
+              </div>
+            ) : (
+              completedSongs.map((song, index) => (
+                <Card
+                  key={song.id}
+                  className="glass-effect p-4 flex gap-4 items-center border border-gray-500/20 opacity-75"
+                  data-testid={`completed-song-${index}`}
+                >
+                  <div className="w-12 h-12 rounded-full bg-gray-700 flex items-center justify-center shrink-0">
+                    <Check className="w-6 h-6 text-gray-400" />
+                  </div>
+                  <img
+                    src={song.thumbnail}
+                    alt={song.video_title}
+                    className="w-24 h-16 object-cover rounded-lg shrink-0 grayscale"
+                  />
+                  <div className="flex-1 min-w-0">
+                    <h3 className="text-gray-400 font-semibold line-clamp-2">
+                      {song.video_title}
+                    </h3>
+                    <p className="text-gray-500 text-sm">{song.user_name}</p>
+                  </div>
+                  <Button
+                    data-testid={`delete-completed-btn-${index}`}
+                    onClick={() => handleDeleteSong(song.id)}
+                    variant="outline"
+                    className="border-red-500/50 hover:bg-red-500/10 text-red-400 px-4 py-2 shrink-0"
+                  >
+                    <Trash2 className="w-5 h-5" />
+                  </Button>
+                </Card>
+              ))
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default Admin;
