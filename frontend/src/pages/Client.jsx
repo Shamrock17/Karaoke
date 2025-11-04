@@ -195,18 +195,17 @@ const Client = () => {
               <div className="flex gap-3">
                 <Input
                   data-testid="search-input"
-                  type="text"
                   placeholder="Busca tu canción de karaoke..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   onKeyPress={(e) => e.key === "Enter" && handleSearch()}
-                  className="flex-1 bg-[#1a1f28] border-emerald-500/30 text-white h-12 text-base"
+                  className="flex-1 bg-[#292524] border-amber-500/30 text-white h-12 text-base"
                 />
                 <Button
                   data-testid="search-btn"
                   onClick={handleSearch}
                   disabled={isSearching}
-                  className="bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 px-8"
+                  className="bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 px-8"
                 >
                   <Search className="w-5 h-5" />
                 </Button>
