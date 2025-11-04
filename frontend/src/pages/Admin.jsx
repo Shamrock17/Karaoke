@@ -276,14 +276,24 @@ const Admin = () => {
                       <p className="text-emerald-100 text-sm">{queue[0].user_name}</p>
                     </div>
                   </div>
-                  <Button
-                    data-testid="next-song-btn"
-                    onClick={handleNextSong}
-                    className="bg-white/20 hover:bg-white/30 text-white border-2 border-white/50 px-6 py-2"
-                  >
-                    <SkipForward className="w-5 h-5 mr-2" />
-                    Siguiente
-                  </Button>
+                  <div className="flex gap-3">
+                    <Button
+                      data-testid="skip-song-btn"
+                      onClick={handleNextSong}
+                      className="bg-amber-500/80 hover:bg-amber-500 text-white border-2 border-amber-300/50 px-6 py-2 font-bold"
+                    >
+                      <FastForward className="w-5 h-5 mr-2" />
+                      SKIP
+                    </Button>
+                    <Button
+                      data-testid="next-song-btn"
+                      onClick={handleNextSong}
+                      className="bg-white/20 hover:bg-white/30 text-white border-2 border-white/50 px-6 py-2"
+                    >
+                      <SkipForward className="w-5 h-5 mr-2" />
+                      Siguiente
+                    </Button>
+                  </div>
                 </div>
               </div>
               
