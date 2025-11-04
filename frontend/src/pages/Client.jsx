@@ -138,7 +138,7 @@ const Client = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0f1419] via-[#1a1f28] to-[#0f1419]">
+    <div className="min-h-screen bg-gradient-to-br from-[#1c1917] via-[#292524] to-[#1c1917]">
       {/* Header */}
       <div className="bg-[#0f1419]/80 backdrop-blur-md border-b border-emerald-500/20 sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4">
