@@ -185,6 +185,40 @@ const Admin = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#0f1419] via-[#1a1f28] to-[#0f1419]">
+      {/* Floating QR Code */}
+      {showQR && (
+        <div 
+          className="fixed top-24 right-6 z-[9999] glass-effect rounded-xl p-4 shadow-2xl border-2 border-emerald-500/50"
+          data-testid="floating-qr"
+        >
+          <button
+            onClick={() => setShowQR(false)}
+            className="absolute -top-2 -right-2 w-6 h-6 bg-red-500 rounded-full text-white text-xs hover:bg-red-600 flex items-center justify-center"
+            data-testid="close-qr-btn"
+          >
+            ×
+          </button>
+          <div className="text-center">
+            <QrCode className="w-6 h-6 text-emerald-400 mx-auto mb-2" />
+            <div className="bg-white p-3 rounded-lg mb-2">
+              <QRCodeSVG value={clientUrl} size={140} level="H" />
+            </div>
+            <p className="text-xs text-emerald-400 font-semibold">Escanear para Unirse</p>
+          </div>
+        </div>
+      )}
+
+      {/* Show QR button when hidden */}
+      {!showQR && (
+        <button
+          onClick={() => setShowQR(true)}
+          className="fixed top-24 right-6 z-[9999] w-14 h-14 bg-gradient-to-br from-emerald-600 to-emerald-500 rounded-full shadow-xl hover:scale-110 transition-transform flex items-center justify-center"
+          data-testid="show-qr-btn"
+        >
+          <QrCode className="w-7 h-7 text-white" />
+        </button>
+      )}
+
       {/* Header */}
       <div className="bg-[#0f1419]/80 backdrop-blur-md border-b border-emerald-500/20 sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4">
