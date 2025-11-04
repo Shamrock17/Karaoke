@@ -101,6 +101,44 @@ const Admin = () => {
     toast.info("Sesión cerrada");
   };
 
+  const handleSearch = async () => {
+    if (!searchQuery.trim()) {
+      toast.error("Escribe algo para buscar");
+      return;
+    }
+
+    setIsSearching(true);
+    try {
+      const response = await axios.get(`${API}/youtube/search`, {
+        params: { q: searchQuery }
+      });
+      setSearchResults(response.data);
+      if (response.data.length === 0) {
+        toast.info("No se encontraron resultados");
+      }
+    } catch (error) {
+      toast.error("Error al buscar canciones");
+    } finally {
+      setIsSearching(false);
+    }
+  };
+
+  const handleAddSong = async (video) => {
+    try {
+      await axios.post(`${API}/songs`, {
+        user_name: `${adminName} (Admin)`,
+        video_id: video.video_id,
+        video_title: video.title,
+        thumbnail: video.thumbnail
+      });
+      toast.success("¡Canción añadida a la fila!");
+      fetchQueues();
+      setActiveTab("pending");
+    } catch (error) {
+      toast.error("Error al añadir canción");
+    }
+  };
+
   if (!isLoggedIn) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-[#0f1419] via-[#1a1f28] to-[#0f1419] flex items-center justify-center px-4">
