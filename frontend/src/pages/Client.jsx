@@ -150,14 +150,13 @@ const Client = () => {
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#2d3b2f] to-[#1a1f28] p-1.5 flex items-center justify-center">
-                <img 
-                  src="https://customer-assets.emergentagent.com/job_shamrock-karaoke/artifacts/vrf2n6zt_Shamrock.jpg" 
-                  alt="The Shamrock" 
-                  className="w-full h-full object-contain"
-                  data-testid="shamrock-logo-header"
-                />
-              </div>
+              <img 
+                src="https://customer-assets.emergentagent.com/job_shamrock-karaoke/artifacts/vrf2n6zt_Shamrock.jpg" 
+                alt="The Shamrock" 
+                className="w-12 h-12 object-contain opacity-90"
+                style={{ filter: 'drop-shadow(0 0 15px rgba(245, 158, 11, 0.3))' }}
+                data-testid="shamrock-logo-header"
+              />
               <h1 className="shamrock-title text-2xl sm:text-3xl">The Shamrock</h1>
             </div>
             <div className="text-right">
