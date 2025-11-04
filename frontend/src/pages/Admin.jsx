@@ -193,7 +193,7 @@ const Admin = () => {
       {/* Floating QR Code */}
       {showQR && (
         <div 
-          className="fixed top-24 right-6 z-[9999] glass-effect rounded-xl p-4 shadow-2xl border-2 border-emerald-500/50"
+          className="fixed top-24 right-6 z-[9999] rounded-xl p-4 shadow-2xl border-2 border-amber-400/60 bg-gradient-to-br from-[#2d3b2f]/95 to-[#1a1f28]/95 backdrop-blur-md"
           data-testid="floating-qr"
         >
           <button
@@ -204,11 +204,11 @@ const Admin = () => {
             ×
           </button>
           <div className="text-center">
-            <QrCode className="w-6 h-6 text-emerald-400 mx-auto mb-2" />
-            <div className="bg-white p-3 rounded-lg mb-2">
+            <QrCode className="w-6 h-6 text-amber-400 mx-auto mb-2" />
+            <div className="bg-white p-3 rounded-lg mb-2 shadow-lg">
               <QRCodeSVG value={clientUrl} size={140} level="H" />
             </div>
-            <p className="text-xs text-emerald-400 font-semibold">Escanear para Unirse</p>
+            <p className="text-xs text-amber-300 font-semibold">Escanear para Unirse</p>
           </div>
         </div>
       )}
@@ -217,7 +217,7 @@ const Admin = () => {
       {!showQR && (
         <button
           onClick={() => setShowQR(true)}
-          className="fixed top-24 right-6 z-[9999] w-14 h-14 bg-gradient-to-br from-emerald-600 to-emerald-500 rounded-full shadow-xl hover:scale-110 transition-transform flex items-center justify-center"
+          className="fixed top-24 right-6 z-[9999] w-14 h-14 bg-gradient-to-br from-amber-600 to-amber-500 rounded-full shadow-xl hover:scale-110 transition-transform flex items-center justify-center border-2 border-amber-300/50"
           data-testid="show-qr-btn"
         >
           <QrCode className="w-7 h-7 text-white" />
