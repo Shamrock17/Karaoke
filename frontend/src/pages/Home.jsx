@@ -55,7 +55,7 @@ const Home = () => {
               <div className="mt-8">
                 <Button
                   onClick={() => navigate("/client")}
-                  className="bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white px-8 py-6 text-lg font-semibold rounded-full shadow-lg"
+                  className="bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-white px-8 py-6 text-lg font-semibold rounded-full shadow-lg"
                   data-testid="go-client-btn"
                 >
                   Ir a Vista Cliente
