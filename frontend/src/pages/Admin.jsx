@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
-import { Music, Trash2, Check, User, LogOut } from "lucide-react";
+import { Music, Trash2, Check, User, LogOut, SkipForward, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
