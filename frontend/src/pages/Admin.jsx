@@ -144,9 +144,12 @@ const Admin = () => {
       <div className="min-h-screen bg-gradient-to-br from-[#0f1419] via-[#1a1f28] to-[#0f1419] flex items-center justify-center px-4">
         <div className="glass-effect rounded-2xl p-8 sm:p-12 max-w-md w-full slide-in" data-testid="admin-login-card">
           <div className="text-center mb-8">
-            <div className="w-20 h-20 rounded-full bg-gradient-to-br from-emerald-500 to-emerald-600 flex items-center justify-center mx-auto mb-4">
-              <Music className="w-10 h-10 text-white" />
-            </div>
+            <img 
+              src="https://customer-assets.emergentagent.com/job_shamrock-karaoke/artifacts/vrf2n6zt_Shamrock.jpg" 
+              alt="The Shamrock" 
+              className="w-24 h-24 object-contain mx-auto mb-4"
+              data-testid="shamrock-logo-login"
+            />
             <h1 className="shamrock-title text-4xl mb-2">Admin Panel</h1>
             <p className="gold-text text-lg">The Shamrock Karaoke</p>
           </div>
