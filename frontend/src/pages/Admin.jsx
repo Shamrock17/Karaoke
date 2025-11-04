@@ -333,6 +333,18 @@ const Admin = () => {
             Pendientes ({queue.length})
           </Button>
           <Button
+            data-testid="search-tab-btn"
+            onClick={() => setActiveTab("search")}
+            className={`flex-1 py-6 text-lg font-semibold rounded-xl ${
+              activeTab === "search"
+                ? "bg-gradient-to-r from-blue-600 to-blue-500 text-white"
+                : "bg-[#1a1f28] text-gray-400 hover:text-blue-400"
+            }`}
+          >
+            <Search className="w-5 h-5 mr-2" />
+            Buscar
+          </Button>
+          <Button
             data-testid="completed-tab-btn"
             onClick={() => setActiveTab("completed")}
             className={`flex-1 py-6 text-lg font-semibold rounded-xl ${
