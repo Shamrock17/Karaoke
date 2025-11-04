@@ -97,7 +97,7 @@ const Client = () => {
 
   if (!isRegistered) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-[#0f1419] via-[#1a1f28] to-[#0f1419] flex items-center justify-center px-4">
+      <div className="min-h-screen bg-gradient-to-br from-[#1c1917] via-[#292524] to-[#1c1917] flex items-center justify-center px-4">
         <div className="glass-effect rounded-2xl p-8 sm:p-12 max-w-md w-full slide-in" data-testid="registration-card">
           <div className="text-center mb-8">
             <Music className="w-16 h-16 text-emerald-400 mx-auto mb-4" />
