@@ -62,6 +62,22 @@ const Admin = () => {
     }
   };
 
+  const handleNextSong = async () => {
+    if (queue.length === 0) {
+      toast.error("No hay canciones en la fila");
+      return;
+    }
+    
+    const currentSong = queue[0];
+    try {
+      await axios.patch(`${API}/songs/${currentSong.id}/complete`);
+      toast.success("Siguiente canción");
+      fetchQueues();
+    } catch (error) {
+      toast.error("Error al avanzar");
+    }
+  };
+
   const handleDeleteSong = async (songId) => {
     try {
       await axios.delete(`${API}/songs/${songId}`);
