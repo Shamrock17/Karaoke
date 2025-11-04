@@ -58,6 +58,12 @@ Aplicación completa de gestión de fila para karaoke con reproducción automát
 - Ingresa tu nombre de administrador
 - Click en "Iniciar Sesión"
 
+**Código QR:**
+- Aparece flotante en la esquina superior derecha
+- Se mantiene visible incluso en pantalla completa de YouTube
+- Click en la X para ocultarlo temporalmente
+- Click en el botón de QR para mostrarlo nuevamente
+
 **Reproductor de Video:**
 - Aparece automáticamente cuando hay canciones en la fila
 - Muestra la primera canción de la cola
@@ -71,7 +77,15 @@ Aplicación completa de gestión de fila para karaoke con reproducción automát
 
 **Pestañas:**
 - **Pendientes**: Canciones en espera
+- **Buscar**: Buscar y añadir canciones como administrador
 - **Completadas**: Historial de canciones cantadas
+
+**Buscar Canciones (Admin):**
+- Click en pestaña "Buscar"
+- Escribe el nombre de la canción
+- Click en "Buscar"
+- Selecciona y añade canciones a la fila
+- Las canciones añadidas por admin aparecen con etiqueta "(Admin)"
 
 ## Flujo de Trabajo Recomendado
 
