@@ -172,6 +172,62 @@ const Admin = () => {
       </div>
 
       <div className="container mx-auto px-4 py-8">
+        {/* Video Player Section */}
+        {queue.length > 0 && (
+          <div className="mb-8 slide-in">
+            <Card className="glass-effect border-2 border-emerald-500/50 overflow-hidden" data-testid="video-player-section">
+              <div className="bg-gradient-to-r from-emerald-600 to-emerald-500 p-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <div className="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center">
+                      <Play className="w-6 h-6 text-white" />
+                    </div>
+                    <div>
+                      <h2 className="text-white font-bold text-lg">Reproduciendo Ahora</h2>
+                      <p className="text-emerald-100 text-sm">{queue[0].user_name}</p>
+                    </div>
+                  </div>
+                  <Button
+                    data-testid="next-song-btn"
+                    onClick={handleNextSong}
+                    className="bg-white/20 hover:bg-white/30 text-white border-2 border-white/50 px-6 py-2"
+                  >
+                    <SkipForward className="w-5 h-5 mr-2" />
+                    Siguiente
+                  </Button>
+                </div>
+              </div>
+              
+              <div className="relative" style={{ paddingBottom: '56.25%' }}>
+                <iframe
+                  data-testid="youtube-player"
+                  src={`https://www.youtube.com/embed/${queue[0].video_id}?autoplay=1&rel=0`}
+                  title={queue[0].video_title}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  className="absolute top-0 left-0 w-full h-full"
+                />
+              </div>
+              
+              <div className="bg-[#1a1f28] p-4">
+                <h3 className="text-white font-bold text-lg mb-1 line-clamp-2">
+                  {queue[0].video_title}
+                </h3>
+                <div className="flex items-center justify-between">
+                  <p className="text-emerald-400 font-medium">
+                    Siguiente: {queue.length > 1 ? queue[1].user_name : "Sin más canciones"}
+                  </p>
+                  {queue.length > 1 && (
+                    <p className="text-gray-400 text-sm">
+                      {queue.length - 1} en fila
+                    </p>
+                  )}
+                </div>
+              </div>
+            </Card>
+          </div>
+        )}
+
         {/* Stats */}
         <div className="grid grid-cols-2 gap-4 mb-8">
           <div className="glass-effect rounded-xl p-6 text-center" data-testid="pending-count">
