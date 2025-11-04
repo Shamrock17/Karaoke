@@ -178,7 +178,7 @@ const Admin = () => {
             <Button
               data-testid="admin-login-btn"
               onClick={handleLogin}
-              className="w-full bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white py-6 text-lg font-semibold rounded-xl"
+              className="w-full bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-white py-6 text-lg font-semibold rounded-xl"
             >
               Iniciar Sesión
             </Button>
