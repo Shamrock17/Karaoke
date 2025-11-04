@@ -167,8 +167,8 @@ const Client = () => {
             onClick={() => setActiveTab("search")}
             className={`flex-1 py-6 text-lg font-semibold rounded-xl ${
               activeTab === "search"
-                ? "bg-gradient-to-r from-emerald-600 to-emerald-500 text-white"
-                : "bg-[#1a1f28] text-gray-400 hover:text-emerald-400"
+                ? "bg-gradient-to-r from-amber-600 to-amber-500 text-white"
+                : "bg-[#292524] text-gray-400 hover:text-amber-400"
             }`}
           >
             <Search className="w-5 h-5 mr-2" />
@@ -179,8 +179,8 @@ const Client = () => {
             onClick={() => setActiveTab("queue")}
             className={`flex-1 py-6 text-lg font-semibold rounded-xl ${
               activeTab === "queue"
-                ? "bg-gradient-to-r from-yellow-600 to-yellow-500 text-white"
-                : "bg-[#1a1f28] text-gray-400 hover:text-yellow-400"
+                ? "bg-gradient-to-r from-emerald-600 to-emerald-500 text-white"
+                : "bg-[#292524] text-gray-400 hover:text-emerald-400"
             }`}
           >
             <Clock className="w-5 h-5 mr-2" />
