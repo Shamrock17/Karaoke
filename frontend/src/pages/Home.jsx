@@ -23,24 +23,22 @@ const Home = () => {
         {/* Header */}
         <div className="text-center mb-16 slide-in">
           <div className="flex justify-center items-center gap-4 mb-6">
-            <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#2d3b2f] to-[#1a1f28] p-2 flex items-center justify-center">
-              <img 
-                src="https://customer-assets.emergentagent.com/job_shamrock-karaoke/artifacts/vrf2n6zt_Shamrock.jpg" 
-                alt="The Shamrock" 
-                className="w-full h-full object-contain"
-                data-testid="shamrock-logo-home"
-              />
-            </div>
+            <img 
+              src="https://customer-assets.emergentagent.com/job_shamrock-karaoke/artifacts/vrf2n6zt_Shamrock.jpg" 
+              alt="The Shamrock" 
+              className="w-16 h-16 object-contain opacity-90"
+              style={{ filter: 'drop-shadow(0 0 20px rgba(16, 185, 129, 0.3))' }}
+              data-testid="shamrock-logo-home"
+            />
             <h1 className="shamrock-title text-5xl sm:text-6xl lg:text-7xl">
               The Shamrock
             </h1>
-            <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#2d3b2f] to-[#1a1f28] p-2 flex items-center justify-center">
-              <img 
-                src="https://customer-assets.emergentagent.com/job_shamrock-karaoke/artifacts/vrf2n6zt_Shamrock.jpg" 
-                alt="The Shamrock" 
-                className="w-full h-full object-contain"
-              />
-            </div>
+            <img 
+              src="https://customer-assets.emergentagent.com/job_shamrock-karaoke/artifacts/vrf2n6zt_Shamrock.jpg" 
+              alt="The Shamrock" 
+              className="w-16 h-16 object-contain opacity-90"
+              style={{ filter: 'drop-shadow(0 0 20px rgba(16, 185, 129, 0.3))' }}
+            />
           </div>
           <p className="gold-text text-xl sm:text-2xl font-medium">
             Karaoke Queue Management
