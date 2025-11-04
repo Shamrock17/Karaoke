@@ -71,6 +71,7 @@ Aplicación completa de gestión de fila para karaoke con reproducción automát
 - Información del cantante actual
 
 **Controles:**
+- **Botón "SKIP"**: Saltar canción actual (útil cuando el cliente no está presente)
 - **Botón "Siguiente"**: Marca la canción actual como completada y pasa a la siguiente
 - **Botón "Completar" (✓)**: Marca canción como completada sin avanzar
 - **Botón "Eliminar" (🗑️)**: Elimina la canción de la fila
