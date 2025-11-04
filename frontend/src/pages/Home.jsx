@@ -22,17 +22,30 @@ const Home = () => {
       <div className="relative z-10 container mx-auto px-4 py-12">
         {/* Header */}
         <div className="text-center mb-16 slide-in">
-          <div className="flex justify-center items-center gap-3 mb-6">
-            <Music className="w-12 h-12 text-emerald-400" />
+          <div className="flex justify-center items-center gap-4 mb-6">
+            <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#2d3b2f] to-[#1a1f28] p-2 flex items-center justify-center">
+              <img 
+                src="https://customer-assets.emergentagent.com/job_shamrock-karaoke/artifacts/vrf2n6zt_Shamrock.jpg" 
+                alt="The Shamrock" 
+                className="w-full h-full object-contain"
+                data-testid="shamrock-logo-home"
+              />
+            </div>
             <h1 className="shamrock-title text-5xl sm:text-6xl lg:text-7xl">
               The Shamrock
             </h1>
-            <Music className="w-12 h-12 text-emerald-400" />
+            <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#2d3b2f] to-[#1a1f28] p-2 flex items-center justify-center">
+              <img 
+                src="https://customer-assets.emergentagent.com/job_shamrock-karaoke/artifacts/vrf2n6zt_Shamrock.jpg" 
+                alt="The Shamrock" 
+                className="w-full h-full object-contain"
+              />
+            </div>
           </div>
           <p className="gold-text text-xl sm:text-2xl font-medium">
             Karaoke Queue Management
           </p>
-          <div className="mt-4 h-1 w-32 mx-auto bg-gradient-to-r from-transparent via-emerald-500 to-transparent"></div>
+          <div className="mt-4 h-1 w-32 mx-auto bg-gradient-to-r from-transparent via-amber-500 to-transparent"></div>
         </div>
 
         {/* Main content */}
