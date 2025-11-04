@@ -417,6 +417,78 @@ const Admin = () => {
           </div>
         )}
 
+        {/* Search Section */}
+        {activeTab === "search" && (
+          <div className="space-y-6 slide-in" data-testid="search-section">
+            {/* Search Input */}
+            <div className="glass-effect rounded-xl p-6">
+              <div className="flex gap-4">
+                <div className="flex-1">
+                  <Input
+                    data-testid="search-input"
+                    type="text"
+                    placeholder="Buscar canciones en YouTube..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    onKeyPress={(e) => e.key === "Enter" && handleSearch()}
+                    className="bg-[#1a1f28] border-emerald-500/30 text-white h-12 text-lg"
+                  />
+                </div>
+                <Button
+                  data-testid="search-btn"
+                  onClick={handleSearch}
+                  disabled={isSearching}
+                  className="bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 px-8 py-3 h-12"
+                >
+                  {isSearching ? (
+                    <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                  ) : (
+                    <Search className="w-5 h-5" />
+                  )}
+                </Button>
+              </div>
+            </div>
+
+            {/* Search Results */}
+            <div className="space-y-4" data-testid="search-results">
+              {searchResults.length === 0 && !isSearching ? (
+                <div className="glass-effect rounded-xl p-12 text-center">
+                  <Search className="w-16 h-16 text-gray-500 mx-auto mb-4" />
+                  <p className="text-gray-400 text-lg">Busca canciones para añadir a la fila</p>
+                </div>
+              ) : (
+                searchResults.map((video, index) => (
+                  <Card
+                    key={video.video_id}
+                    className="glass-effect p-4 flex gap-4 items-center border border-blue-500/20"
+                    data-testid={`search-result-${index}`}
+                  >
+                    <img
+                      src={video.thumbnail}
+                      alt={video.title}
+                      className="w-28 h-20 object-cover rounded-lg shrink-0"
+                    />
+                    <div className="flex-1 min-w-0">
+                      <h3 className="text-white font-semibold text-lg mb-1 line-clamp-2">
+                        {video.title}
+                      </h3>
+                      <p className="text-blue-400 text-sm">{video.channel}</p>
+                      <p className="text-gray-400 text-sm">{video.duration}</p>
+                    </div>
+                    <Button
+                      data-testid={`add-song-btn-${index}`}
+                      onClick={() => handleAddSong(video)}
+                      className="bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 px-6 py-2 shrink-0"
+                    >
+                      Añadir
+                    </Button>
+                  </Card>
+                ))
+              )}
+            </div>
+          </div>
+        )}
+
         {/* Completed Songs */}
         {activeTab === "completed" && (
           <div className="space-y-4 slide-in" data-testid="completed-list">
