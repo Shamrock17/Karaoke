@@ -100,14 +100,13 @@ const Client = () => {
       <div className="min-h-screen bg-gradient-to-br from-[#1c1917] via-[#292524] to-[#1c1917] flex items-center justify-center px-4">
         <div className="glass-effect rounded-2xl p-8 sm:p-12 max-w-md w-full slide-in" data-testid="registration-card">
           <div className="text-center mb-8">
-            <div className="w-28 h-28 rounded-full bg-gradient-to-br from-[#2d3b2f] to-[#1a1f28] p-3 mx-auto mb-4 flex items-center justify-center">
-              <img 
-                src="https://customer-assets.emergentagent.com/job_shamrock-karaoke/artifacts/vrf2n6zt_Shamrock.jpg" 
-                alt="The Shamrock" 
-                className="w-full h-full object-contain"
-                data-testid="shamrock-logo-client"
-              />
-            </div>
+            <img 
+              src="https://customer-assets.emergentagent.com/job_shamrock-karaoke/artifacts/vrf2n6zt_Shamrock.jpg" 
+              alt="The Shamrock" 
+              className="w-32 h-32 object-contain mx-auto mb-4 opacity-90"
+              style={{ filter: 'drop-shadow(0 0 25px rgba(245, 158, 11, 0.4))' }}
+              data-testid="shamrock-logo-client"
+            />
             <h1 className="shamrock-title text-4xl mb-2">The Shamrock</h1>
             <p className="text-gray-300 text-lg">¡Regístrate para cantar!</p>
           </div>
