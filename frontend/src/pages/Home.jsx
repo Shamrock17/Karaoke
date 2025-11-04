@@ -9,7 +9,7 @@ const Home = () => {
   const clientUrl = `${window.location.origin}/client`;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0f1419] via-[#1a1f28] to-[#0f1419] relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-[#1c1917] via-[#292524] to-[#1c1917] relative overflow-hidden">
       {/* Celtic pattern overlay */}
       <div className="absolute inset-0 opacity-5">
         <div className="celtic-border h-full w-full"></div>
