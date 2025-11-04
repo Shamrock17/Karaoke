@@ -16,6 +16,12 @@ const Admin = () => {
   const [queue, setQueue] = useState([]);
   const [completedSongs, setCompletedSongs] = useState([]);
   const [activeTab, setActiveTab] = useState("pending");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [searchResults, setSearchResults] = useState([]);
+  const [isSearching, setIsSearching] = useState(false);
+  const [showQR, setShowQR] = useState(true);
+  
+  const clientUrl = `${window.location.origin}/client`;
 
   useEffect(() => {
     if (isLoggedIn) {
