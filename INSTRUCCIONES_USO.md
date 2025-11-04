@@ -15,6 +15,8 @@ Aplicación completa de gestión de fila para karaoke con reproducción automát
 ### 🎛️ Para Administrador
 - **Reproductor YouTube integrado**: Las canciones se reproducen automáticamente
 - **Control manual**: Botón "Siguiente" para avanzar a la siguiente canción
+- **Código QR flotante**: Siempre visible en la esquina superior derecha (incluso en fullscreen)
+- **Búsqueda de canciones**: El admin también puede buscar y añadir canciones
 - **Gestión completa**: Ver, eliminar o completar canciones
 - **Estadísticas en vivo**: Contador de pendientes y completadas
 - **Actualización automática**: La fila se actualiza cada 3 segundos
