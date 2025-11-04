@@ -150,8 +150,15 @@ const Client = () => {
       <div className="bg-[#1c1917]/80 backdrop-blur-md border-b border-amber-500/20 sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <Music className="w-8 h-8 text-emerald-400" />
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#2d3b2f] to-[#1a1f28] p-1.5 flex items-center justify-center">
+                <img 
+                  src="https://customer-assets.emergentagent.com/job_shamrock-karaoke/artifacts/vrf2n6zt_Shamrock.jpg" 
+                  alt="The Shamrock" 
+                  className="w-full h-full object-contain"
+                  data-testid="shamrock-logo-header"
+                />
+              </div>
               <h1 className="shamrock-title text-2xl sm:text-3xl">The Shamrock</h1>
             </div>
             <div className="text-right">
